@@ -134,7 +134,7 @@ jobs:
         uses: actions/github-script@v9
         with:
           script: |
-            const { data: releases } = await github.rest.actions.listReleases({
+            const { data: releases } = await github.rest.repos.listReleases({
               owner: context.repo.owner,
               repo: context.repo.repo,
               per_page: 100
@@ -144,7 +144,7 @@ jobs:
             const toDelete = releases.slice(20);
 
             for (const release of toDelete) {
-              await github.rest.actions.deleteRelease({
+              await github.rest.repos.deleteRelease({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 release_id: release.id
